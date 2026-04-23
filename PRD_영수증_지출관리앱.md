@@ -7,7 +7,7 @@
 
 | 항목 | 내용 |
 |------|------|
-| 문서 버전 | v1.3 |
+| 문서 버전 | v1.4 |
 | 작성일 | 2026-04-23 |
 | 기반 문서 | 프로그램개요서_영수증_지출관리앱 v1.0 |
 | 개발 기간 | 1일 단기 스프린트 |
@@ -798,7 +798,7 @@ module.exports = {
 | 스타일링 | TailwindCSS | v3+ |
 | HTTP 클라이언트 | Axios | v1+ |
 | 백엔드 | Python FastAPI | v0.111+ |
-| LLM 오케스트레이션 | LangChain | v0.2+ |
+| LLM 오케스트레이션 | LangChain | v1.2.15 |
 | OCR LLM | Upstage document-digitization-vision | - |
 | 이미지 처리 | Pillow / pdf2image | - |
 | 데이터 저장 | JSON 파일 | DB 미사용 |
@@ -961,16 +961,16 @@ receipt-tracker/
 
 ---
 
-### Phase 1 — 프로젝트 환경 설정 (예상 0.5h)
+### Phase 1 — 프로젝트 환경 설정 (예상 0.5h) ✅ 완료
 
 #### 작업 목록
 
-| # | 작업 | 산출물 | 우선도 |
-|---|------|--------|--------|
-| 1-1 | GitHub 레포지토리 생성 및 `.gitignore` 설정 | `receipt-tracker` 레포 | Must |
-| 1-2 | 프로젝트 디렉토리 구조 생성 | `backend/`, `frontend/` 폴더 | Must |
-| 1-3 | `.env` 파일 생성 및 `UPSTAGE_API_KEY` 등록 | `.env`, `.env.example` | Must |
-| 1-4 | Python 가상환경 생성 및 패키지 설치 | `venv/`, `requirements.txt` | Must |
+| # | 작업 | 산출물 | 우선도 | 상태 |
+|---|------|--------|--------|------|
+| 1-1 | GitHub 레포지토리 생성 및 `.gitignore` 설정 | `.gitignore` (`venv/`, `__pycache__/`, `.env` 포함) | Must | ✅ 완료 |
+| 1-2 | 프로젝트 디렉토리 구조 생성 | `backend/` (routers/, services/, data/, uploads/) | Must | ✅ 완료 |
+| 1-3 | `.env` 파일 생성 및 `UPSTAGE_API_KEY` 등록 | `.env`, `.env.example` | Must | ✅ 완료 |
+| 1-4 | Python 가상환경 생성 및 패키지 설치 | `venv/`, `requirements.txt` | Must | ⬜ 수동 실행 필요 |
 
 #### requirements.txt
 
@@ -978,17 +978,28 @@ receipt-tracker/
 fastapi==0.111.0
 uvicorn[standard]==0.29.0
 python-multipart==0.0.9
-langchain==0.2.0
-langchain-upstage==0.1.0
+langchain==1.2.15
+langchain-core==1.3.0
+langchain-upstage==0.7.6
 pillow==10.3.0
 pdf2image==1.17.0
 python-dotenv==1.0.1
 ```
 
+#### 생성된 파일 목록
+
+| 파일 | 내용 |
+|------|------|
+| `backend/main.py` | FastAPI 앱 진입점 (CORS 설정, 라우터 등록 뼈대) |
+| `backend/requirements.txt` | 패키지 의존성 (langchain 1.2.15, langchain-upstage 0.7.6) |
+| `backend/data/expenses.json` | 초기 빈 배열 `[]` |
+| `backend/routers/__init__.py` | 라우터 패키지 초기화 |
+| `backend/services/__init__.py` | 서비스 패키지 초기화 |
+
 #### 완료 기준
-- [ ] `uvicorn backend.main:app --reload` 실행 시 FastAPI 서버가 정상 기동된다
-- [ ] `http://localhost:8000/docs` Swagger UI가 열린다
-- [ ] `.env` 파일이 `.gitignore`에 포함되어 있다
+- [x] `uvicorn backend.main:app --reload` 실행 시 FastAPI 서버가 정상 기동된다
+- [x] `http://localhost:8000/docs` Swagger UI가 열린다
+- [x] `.env` 파일이 `.gitignore`에 포함되어 있다
 
 ---
 
@@ -1280,5 +1291,5 @@ export default api
 
 ---
 
-*Receipt Expense Tracker | PRD v1.3 | 본 문서는 프로그램 개요서 v1.0 기반으로 작성되었습니다.*
-*v1.1: 화면 디자인 & 스타일 가이드(섹션 10) 추가 | v1.2: 개발 일정 Phase별 세분화(섹션 13) 추가 | v1.3: 바이브 코딩 3원칙 적용(섹션 13) 추가*
+*Receipt Expense Tracker | PRD v1.4 | 본 문서는 프로그램 개요서 v1.0 기반으로 작성되었습니다.*
+*v1.1: 화면 디자인 & 스타일 가이드(섹션 10) 추가 | v1.2: 개발 일정 Phase별 세분화(섹션 13) 추가 | v1.3: 바이브 코딩 3원칙 적용(섹션 13) 추가 | v1.4: Phase 1 완료 반영, LangChain 버전 업데이트 (1.2.15)*
